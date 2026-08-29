@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Study Notes Companion</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div id="app">
+      <section id="authScreen" class="auth-screen">
+        <div class="auth-card">
+          <div class="auth-side">
+            <div class="brand-badge">StudyMate</div>
+            <h1>Stay organized for every semester.</h1>
+            <p>
+              Manage notes, subjects, deadlines, and study goals in one smart college companion.
+            </p>
+            <ul>
+              <li>Smart note organization</li>
+              <li>Quick flashcards and tasks</li>
+              <li>Progress tracking that keeps you on pace</li>
+            </ul>
+          </div>
+
+          <div class="auth-form-panel">
+            <div class="auth-tabs">
+              <button class="tab-btn active" data-auth-tab="login">Login</button>
+              <button class="tab-btn" data-auth-tab="register">Register</button>
+            </div>
+
+            <form id="loginForm" class="auth-form active">
+              <h2>Welcome back</h2>
+              <label>
+                Email
+                <input type="email" id="loginEmail" placeholder="you@example.com" required />
+              </label>
+              <label>
+                Password
+                <input type="password" id="loginPassword" placeholder="Enter your password" required />
+              </label>
+              <button type="submit" class="primary-btn">Login</button>
+            </form>
+
+            <form id="registerForm" class="auth-form">
+              <h2>Create account</h2>
+              <label>
+                Full name
+                <input type="text" id="registerName" placeholder="Your full name" required />
+              </label>
+              <label>
+                Email
+                <input type="email" id="registerEmail" placeholder="you@example.com" required />
+              </label>
+              <label>
+                Password
+                <input type="password" id="registerPassword" placeholder="At least 6 characters" required />
+              </label>
+              <button type="submit" class="primary-btn">Register</button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <div id="appShell" class="app-shell hidden">
+        <aside class="sidebar">
+          <div class="brand-row">
+            <div class="brand-mark">S</div>
+            <div>
+              <strong>StudyMate</strong>
+              <small>College Hub</small>
+            </div>
+          </div>
+
+          <nav class="nav-menu">
+            <button class="nav-item active" data-route="dashboard">
+              <span>🏠</span>
+              Dashboard
+            </button>
+            <button class="nav-item" data-route="subjects">
+              <span>📚</span>
+              Subjects
+            </button>
+            <button class="nav-item" data-route="notes">
+              <span>📝</span>
+              Notes
+            </button>
+            <button class="nav-item" data-route="favorites">
+              <span>⭐</span>
+              Favorites
+            </button>
+            <button class="nav-item" data-route="flashcards">
+              <span>🃏</span>
+              Flashcards
+            </button>
+            <button class="nav-item" data-route="tasks">
+              <span>✅</span>
+              To-Do List
+            </button>
+            <button class="nav-item" data-route="progress">
+              <span>📈</span>
+              Progress
+            </button>
+            <button class="nav-item" data-route="profile">
+              <span>👤</span>
+              Profile
+            </button>
+            <button class="nav-item" data-route="settings">
+              <span>⚙️</span>
+              Settings
+            </button>
+          </nav>
+
+          <div class="sidebar-footer">
+            <button id="logoutBtn" class="ghost-btn full">Logout</button>
+          </div>
+        </aside>
+
+        <main class="main-panel">
+          <header class="topbar">
+            <div>
+              <p class="eyebrow">Student dashboard</p>
+              <h2 id="headerTitle">Dashboard</h2>
+            </div>
+            <div class="topbar-actions">
+              <button id="themeToggle" class="icon-btn" aria-label="Toggle theme">🌙</button>
+              <div class="profile-pill">
+                <div class="avatar" id="headerAvatar">S</div>
+                <div>
+                  <strong id="headerUserName">Student</strong>
+                  <small id="headerUserEmail">student@example.com</small>
+                </div>
+              </div>
+            </div>
+          </header>
+
+          <section id="dashboardPage" class="page active">
+            <div class="stats-grid">
+              <div class="stat-card accent-blue">
+                <span>📚</span>
+                <div>
+                  <strong id="totalSubjectsValue">0</strong>
+                  <small>Total subjects</small>
+                </div>
+              </div>
+              <div class="stat-card accent-purple">
+                <span>📝</span>
+                <div>
+                  <strong id="totalNotesValue">0</strong>
+                  <small>Total notes</small>
+                </div>
+              </div>
+              <div class="stat-card accent-green">
+                <span>⭐</span>
+                <div>
+                  <strong id="favoriteNotesValue">0</strong>
+                  <small>Favorites</small>
+                </div>
+              </div>
+              <div class="stat-card accent-orange">
+                <span>⏰</span>
+                <div>
+                  <strong id="reminderCountValue">0</strong>
+                  <small>Reminders</small>
+                </div>
+              </div>
+            </div>
+
+            <div class="quick-actions">
+              <button class="quick-btn" data-route="notes">Add Note</button>
+              <button class="quick-btn" data-route="subjects">Subjects</button>
+              <button class="quick-btn" data-route="favorites">Favorites</button>
+              <button class="quick-btn" data-route="flashcards">Flashcards</button>
+            </div>
+
+            <div class="dashboard-grid">
+              <div class="panel">
+                <div class="panel-header">
+                  <h3>Recent notes</h3>
+                  <button class="text-btn" data-route="notes">View all</button>
+                </div>
+                <div id="recentNotesList" class="stack-list"></div>
+              </div>
+
+              <div class="panel">
+                <div class="panel-header">
+                  <h3>Upcoming reminders</h3>
+                  <button class="text-btn" data-route="tasks">Open tasks</button>
+                </div>
+                <div id="upcomingRemindersList" class="stack-list"></div>
+              </div>
+            </div>
+          </section>
+
+          <section id="subjectsPage" class="page">
+            <div class="page-header">
+              <div>
+                <p class="eyebrow">Subject library</p>
+                <h3>Subjects</h3>
+              </div>
+            </div>
+            <div class="card subtle-card">
+              <form id="subjectForm" class="form-inline">
+                <input type="text" id="subjectName" placeholder="Add new subject" required />
+                <select id="subjectSemester">
+                  <option value="1">Semester 1</option>
+                  <option value="2">Semester 2</option>
+                  <option value="3">Semester 3</option>
+                  <option value="4">Semester 4</option>
+                  <option value="5">Semester 5</option>
+                  <option value="6">Semester 6</option>
+                  <option value="7">Semester 7</option>
+                  <option value="8">Semester 8</option>
+                </select>
+                <button type="submit" class="primary-btn">Add Subject</button>
+              </form>
+            </div>
+            <div id="subjectsGrid" class="subjects-grid"></div>
+          </section>
+
+          <section id="notesPage" class="page">
+            <div class="page-header">
+              <div>
+                <p class="eyebrow">Study records</p>
+                <h3>Notes</h3>
+              </div>
+            </div>
+
+            <div class="notes-layout">
+              <div class="card" style="padding: 1rem;">
+                <div class="toolbar-grid">
+                  <input type="search" id="notesSearch" placeholder="Search note title or keyword" />
+                  <select id="notesSubjectFilter">
+                    <option value="all">All subjects</option>
+                  </select>
+                  <select id="notesSemesterFilter">
+                    <option value="all">All semesters</option>
+                    <option value="1">Semester 1</option>
+                    <option value="2">Semester 2</option>
+                    <option value="3">Semester 3</option>
+                    <option value="4">Semester 4</option>
+                    <option value="5">Semester 5</option>
+                    <option value="6">Semester 6</option>
+                    <option value="7">Semester 7</option>
+                    <option value="8">Semester 8</option>
+                  </select>
+                  <select id="notesSort">
+                    <option value="newest">Newest</option>
+                    <option value="oldest">Oldest</option>
+                    <option value="alpha">A-Z</option>
+                  </select>
+                </div>
+                <div id="notesList" class="notes-grid"></div>
+              </div>
+
+              <div class="card">
+                <div class="panel-header">
+                  <h3 id="noteFormTitle">Create note</h3>
+                </div>
+                <form id="noteForm" class="stack-form">
+                  <input type="hidden" id="noteId" />
+                  <label>
+                    Title
+                    <input type="text" id="noteTitle" placeholder="Chapter summary" required />
+                  </label>
+                  <div class="two-col">
+                    <label>
+                      Subject
+                      <select id="noteSubject" required></select>
+                    </label>
+                    <label>
+                      Semester
+                      <select id="noteSemester">
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                        <option value="4">4</option>
+                        <option value="5">5</option>
+                        <option value="6">6</option>
+                        <option value="7">7</option>
+                        <option value="8">8</option>
+                      </select>
+                    </label>
+                  </div>
+                  <label>
+                    Topic
+                    <input type="text" id="noteTopic" placeholder="e.g. Recursion, Probability" required />
+                  </label>
+                  <label>
+                    Content
+                    <textarea id="noteContent" rows="8" placeholder="Write your note here..." required></textarea>
+                  </label>
+                  <label class="check-row">
+                    <input type="checkbox" id="noteFavorite" />
+                    Mark as favorite
+                  </label>
+                  <div class="form-actions">
+                    <button type="submit" class="primary-btn">Save Note</button>
+                    <button type="button" id="resetNoteForm" class="ghost-btn">Clear</button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </section>
+
+          <section id="favoritesPage" class="page">
+            <div class="page-header">
+              <div>
+                <p class="eyebrow">Important references</p>
+                <h3>Favorites</h3>
+              </div>
+            </div>
+            <div id="favoritesList" class="notes-grid"></div>
+          </section>
+
+          <section id="flashcardsPage" class="page">
+            <div class="page-header">
+              <div>
+                <p class="eyebrow">Memory aid</p>
+                <h3>Flashcards</h3>
+              </div>
+            </div>
+            <div class="card subtle-card">
+              <form id="flashcardForm" class="form-inline">
+                <input type="text" id="flashcardFront" placeholder="Front: Term or question" required />
+                <input type="text" id="flashcardBack" placeholder="Back: Answer or keyword" required />
+                <button type="submit" class="primary-btn">Add Flashcard</button>
+              </form>
+            </div>
+            <div id="flashcardsList" class="flashcard-grid"></div>
+          </section>
+
+          <section id="tasksPage" class="page">
+            <div class="page-header">
+              <div>
+                <p class="eyebrow">Daily planning</p>
+                <h3>To-Do List</h3>
+              </div>
+            </div>
+            <div class="card subtle-card">
+              <form id="taskForm" class="form-inline">
+                <input type="text" id="taskText" placeholder="Add assignment or study task" required />
+                <button type="submit" class="primary-btn">Add Task</button>
+              </form>
+            </div>
+            <div id="taskList" class="task-list"></div>
+          </section>
+
+          <section id="progressPage" class="page">
+            <div class="page-header">
+              <div>
+                <p class="eyebrow">Performance summary</p>
+                <h3>Study Progress</h3>
+              </div>
+            </div>
+            <div id="progressList" class="progress-list"></div>
+          </section>
+
+          <section id="profilePage" class="page">
+            <div class="page-header">
+              <div>
+                <p class="eyebrow">User details</p>
+                <h3>Profile</h3>
+              </div>
+            </div>
+            <div id="profileInfo" class="profile-card"></div>
+          </section>
+
+          <section id="settingsPage" class="page">
+            <div class="page-header">
+              <div>
+                <p class="eyebrow">Preferences</p>
+                <h3>Settings</h3>
+              </div>
+            </div>
+            <div class="settings-list">
+              <div class="setting-row">
+                <div>
+                  <strong>Dark mode</strong>
+                  <small>Switch between light and dark layouts</small>
+                </div>
+                <button id="themeSwitchButton" class="primary-btn">Toggle theme</button>
+              </div>
+              <div class="setting-row">
+                <div>
+                  <strong>Study reminders</strong>
+                  <small>Track upcoming deadlines and tasks</small>
+                </div>
+                <button id="addReminderBtn" class="ghost-btn">Add reminder</button>
+              </div>
+            </div>
+
+            <div class="card" style="margin-top: 1.5rem;">
+              <form id="reminderForm" class="stack-form">
+                <label>
+                  Reminder title
+                  <input type="text" id="reminderText" placeholder="e.g. Submit Java assignment" required />
+                </label>
+                <label>
+                  Date and time
+                  <input type="datetime-local" id="reminderDate" required />
+                </label>
+                <button type="submit" class="primary-btn">Save Reminder</button>
+              </form>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
